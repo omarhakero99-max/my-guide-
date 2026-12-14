@@ -380,7 +380,7 @@
     if (azanEnabled && diff === 0) playAzan();
 
     document.getElementById('prayerGrid').innerHTML = prayerList.map(p => `
-      <div class="prayer-box ${p.name === nextP.name ? 'upcoming' : ''}">
+      <div class="prayer-box ${p.name === nextP.name ? "upcoming" : ""}">
         <div class="p-name">${p.name}</div>
         <div class="p-time">${p.display}</div>
       </div>
