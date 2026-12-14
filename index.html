@@ -78,7 +78,7 @@
   </div>
 </div>
 
-<audio id="azanAudio" src="https://islamcan.com" preload="none"></audio>
+<audio id="azanAudio" src="https://islamcan.com/audio/adhan/azan1.mp3" preload="none"></audio>
 
 <script>
   const azkarData = [
@@ -114,7 +114,7 @@
 
   async function fetchSurahs() {
     try {
-      const res = await fetch('https://alquran.cloud');
+      const res = await fetch('https://' + 'api.alquran.cloud/v1/surah');
       const data = await res.json();
       const select = document.getElementById('surahSelect');
       data.data.forEach(s => {
@@ -131,7 +131,7 @@
     const box = document.getElementById('quranContent');
     box.textContent = "جاري تحميل الآيات...";
     try {
-      const res = await fetch(`https://alquran.cloud{num}`);
+      const res = await fetch(`https://' + 'api.alquran.cloud/v1/surah/${num}`);
       const data = await res.json();
       box.innerHTML = data.data.ayahs.map(a => `${a.text} ﴿${a.numberInSurah}﴾`).join(' ');
     } catch (e) { box.textContent = "حدث خطأ أثناء تحميل السورة."; }
@@ -139,7 +139,7 @@
 
   async function fetchPrayerTimes(lat = 30.0444, lon = 31.2357, title = null) {
     try {
-      const res = await fetch(`https://aladhan.com{lat}&longitude=${lon}&method=5`);
+      const res = await fetch('https://' + 'api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=5);
       const data = await res.json();
       todayTimings = data.data.timings;
       if (title) document.getElementById('cityTitle').textContent = title;
