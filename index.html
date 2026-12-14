@@ -334,7 +334,7 @@ const azanBase = "https://islamcan.com";
       const hrs12 = hrs24 % 12 === 0 ? 12 : hrs24 % 12;
       return {
         name, hrs24, mins, isPrayer,
-        `display: `${hrs12}:${String(mins).padStart(2, '0')} ${period}`
+        display: `${hrs12}:${String(mins).padStart(2, '0')} ${period}`
       };
     };
 
