@@ -1,0 +1,16 @@
+{
+  "name": "رفيق المسلم",
+  "short_name": "رفيق المسلم",
+  "description": "تطبيق إسلامي شامل: مواقيت الصلاة، الأذان، القرآن، التفسير، الصحاح، القبلة",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
