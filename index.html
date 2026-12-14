@@ -8,7 +8,6 @@
     :root {
       --bg: #0b0f17;
       --card: #161e2e;
-      --card-hover: #1e293b;
       --border: #263147;
       --gold: #f5b700;
       --gold-dim: rgba(245, 183, 0, 0.14);
@@ -16,30 +15,23 @@
       --text: #f8fafc;
       --muted: #94a3b8;
     }
-
     body.light-mode {
       --bg: #f1f5f9;
       --card: #ffffff;
-      --card-hover: #f8fafc;
       --border: #cbd5e1;
       --text: #0f172a;
       --muted: #475569;
     }
-
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; transition: 0.3s; }
 
-    /* الهيدر العلوي */
     header {
-      background: #111827;
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 100;
+      background: #111827; padding: 16px 20px;
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100;
     }
     body.light-mode header { background: #ffffff; }
-
     .header-top {
-      max-width: 700px; margin: 0 auto;
+      max-width: 750px; margin: 0 auto;
       display: flex; justify-content: space-between; align-items: center;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
@@ -49,21 +41,18 @@
       font-size: 1.5rem; font-weight: bold; box-shadow: 0 4px 14px rgba(245, 183, 0, 0.3);
     }
     .brand-title { font-size: 1.35rem; font-weight: 800; color: var(--gold); line-height: 1.2; }
-
     .header-left { display: flex; align-items: center; gap: 10px; }
     .hijri-pill {
       background: var(--card); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 14px; font-size: 0.85rem; color: var(--muted); text-align: center;
+      padding: 8px 14px; border-radius: 14px; font-size: 0.85rem; color: var(--muted);
     }
     .theme-toggle {
       width: 40px; height: 40px; border-radius: 50%;
       background: var(--card); border: 1px solid var(--border);
       color: var(--gold); font-size: 1.2rem; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
     }
 
-    /* شريط البحث والتنقل */
-    .nav-wrapper { max-width: 700px; margin: 16px auto 0; padding: 0 16px; }
+    .nav-wrapper { max-width: 750px; margin: 16px auto 0; padding: 0 16px; }
     .search-bar { display: flex; gap: 8px; margin-bottom: 14px; }
     .search-bar input {
       flex: 1; padding: 12px 16px; border-radius: 25px;
@@ -76,74 +65,48 @@
       color: #0b0f17; border: none; font-weight: bold; cursor: pointer;
     }
 
-    nav {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px;
-      scrollbar-width: none;
-    }
+    nav { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
     nav::-webkit-scrollbar { display: none; }
     nav button {
       white-space: nowrap; background: var(--card); border: 1px solid var(--border);
-      color: var(--text); padding: 10px 18px; border-radius: 25px;
-      font-size: 0.92rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+      color: var(--text); padding: 10px 16px; border-radius: 25px;
+      font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: 0.2s;
     }
-    nav button.active {
-      background: var(--gold-dim); border-color: var(--gold); color: var(--gold);
-    }
+    nav button.active { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
 
-    .container { max-width: 700px; margin: 16px auto; padding: 0 16px; }
+    .container { max-width: 750px; margin: 16px auto; padding: 0 16px; }
     .section { display: none; animation: fadeIn 0.25s ease; }
     .section.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* بطاقة الصلاة القادمة */
     .next-prayer-card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 22px; padding: 26px 20px; text-align: center;
-      margin-bottom: 16px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      border-radius: 22px; padding: 24px 20px; text-align: center; margin-bottom: 16px;
     }
-    .next-label { color: var(--gold); font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
-    .next-name { font-size: 2.6rem; font-weight: 800; margin: 4px 0 10px; }
-    .countdown {
-      font-size: 2rem; font-weight: 800; color: var(--green);
-      letter-spacing: 2px; direction: ltr; margin-bottom: 12px;
-    }
+    .next-label { color: var(--gold); font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .next-name { font-size: 2.5rem; font-weight: 800; margin: 4px 0 8px; }
+    .countdown { font-size: 2rem; font-weight: 800; color: var(--green); letter-spacing: 2px; direction: ltr; margin-bottom: 10px; }
     .location-tag { color: var(--muted); font-size: 0.92rem; }
 
-    /* شبكة الصلوات الست (2 في كل صف) */
-    .prayer-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 12px; margin-bottom: 18px;
-    }
+    .prayer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
     .prayer-box {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 18px 12px; text-align: center; transition: 0.2s;
+      border-radius: 18px; padding: 16px 12px; text-align: center;
     }
-    .prayer-box.upcoming {
-      background: var(--gold-dim); border: 1.5px solid var(--gold);
-    }
-    .prayer-box .p-name { color: var(--muted); font-size: 0.98rem; margin-bottom: 6px; font-weight: 600; }
+    .prayer-box.upcoming { background: var(--gold-dim); border: 1.5px solid var(--gold); }
+    .prayer-box .p-name { color: var(--muted); font-size: 0.95rem; margin-bottom: 6px; font-weight: 600; }
     .prayer-box.upcoming .p-name { color: var(--gold); }
-    .prayer-box .p-time { font-size: 1.45rem; font-weight: 800; }
+    .prayer-box .p-time { font-size: 1.4rem; font-weight: 800; }
 
-    /* بطاقة إعدادات الأذان */
-    .azan-card {
+    .azan-card, .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 20px;
+      border-radius: 20px; padding: 20px; margin-bottom: 14px; line-height: 1.9;
     }
-    .azan-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 16px; font-weight: 700; font-size: 1rem; gap: 12px;
-    }
+    .azan-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-weight: 700; gap: 12px; }
     .switch { position: relative; display: inline-block; width: 52px; height: 28px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute; cursor: pointer; inset: 0; background-color: #334155;
-      transition: .3s; border-radius: 34px;
-    }
-    .slider:before {
-      position: absolute; content: ""; height: 22px; width: 22px; left: 3px; bottom: 3px;
-      background-color: white; transition: .3s; border-radius: 50%;
-    }
+    .slider { position: absolute; cursor: pointer; inset: 0; background-color: #334155; transition: .3s; border-radius: 34px; }
+    .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
     input:checked + .slider { background-color: var(--green); }
     input:checked + .slider:before { transform: translateX(24px); }
 
@@ -153,29 +116,39 @@
       color: var(--text); font-size: 1rem; margin-bottom: 14px; outline: none;
     }
     .azan-actions { display: flex; gap: 10px; justify-content: flex-end; }
-    .btn-gold {
-      background: var(--gold); color: #0b0f17; border: none;
-      padding: 11px 20px; border-radius: 12px; font-weight: 800; cursor: pointer;
-    }
-    .btn-dark {
-      background: #263147; color: #f8fafc; border: 1px solid #384663;
-      padding: 11px 18px; border-radius: 12px; font-weight: 700; cursor: pointer;
-    }
+    .btn-gold { background: var(--gold); color: #0b0f17; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 800; cursor: pointer; }
+    .btn-dark { background: #263147; color: #f8fafc; border: 1px solid #384663; padding: 11px 18px; border-radius: 12px; font-weight: 700; cursor: pointer; }
 
-    /* البطاقات العامة والقرآن */
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 20px; margin-bottom: 12px; line-height: 1.9;
-    }
     .badge {
       display: inline-block; background: var(--gold-dim); color: var(--gold);
       border: 1px solid rgba(245, 183, 0, 0.3); padding: 4px 12px;
       border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 10px;
     }
-    .quran-text {
-      font-family: 'Traditional Arabic', 'Amiri', serif;
-      font-size: 1.65rem; text-align: justify; line-height: 2.4;
+    .quran-text { font-family: 'Traditional Arabic', 'Amiri', serif; font-size: 1.65rem; text-align: justify; line-height: 2.4; }
+    .tafsir-item { border-bottom: 1px solid var(--border); padding: 14px 0; }
+    .tafsir-item:last-child { border-bottom: none; }
+    .tafsir-ayah { font-family: 'Traditional Arabic', 'Amiri', serif; font-size: 1.45rem; color: var(--gold); margin-bottom: 6px; }
+    .tafsir-meaning { color: var(--text); font-size: 1rem; }
+
+    /* بوصلة القبلة */
+    .compass-wrap { text-align: center; padding: 20px 10px; }
+    .compass-circle {
+      width: 240px; height: 240px; border-radius: 50%; margin: 20px auto;
+      border: 3px solid var(--gold); background: radial-gradient(circle, #1e293b 0%, #0b0f17 75%);
+      position: relative; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 25px rgba(245, 183, 0, 0.18);
     }
+    .compass-arrow {
+      width: 6px; height: 170px; position: relative; transition: transform 0.3s ease;
+    }
+    .compass-arrow::before {
+      content: "🕋"; font-size: 2rem; position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+    }
+    .compass-arrow::after {
+      content: ""; position: absolute; top: 24px; bottom: 20px; left: 50%; width: 4px;
+      background: linear-gradient(to bottom, var(--gold) 50%, #475569 50%); transform: translateX(-50%); border-radius: 4px;
+    }
+    .compass-n { position: absolute; top: 8px; font-weight: bold; color: var(--muted); font-size: 0.85rem; }
   </style>
 </head>
 <body>
@@ -195,20 +168,24 @@
 
 <div class="nav-wrapper">
   <div class="search-bar">
-    <input type="text" id="searchInput" placeholder="ابحث في القرآن أو الأذكار أو السنة...">
+    <input type="text" id="searchInput" placeholder="ابحث في القرآن، التفسير، القصص، الأحاديث، الأدعية...">
     <button onclick="performSearch()">بحث</button>
   </div>
   <nav>
-    <button class="active" onclick="showTab('prayer', this)">🕌 مواقيت الصلاة</button>
-    <button onclick="showTab('quran', this)">📖 القرآن الكريم</button>
+    <button class="active" onclick="showTab('prayer', this)">🕌 الصلاة</button>
+    <button onclick="showTab('quran', this)">📖 القرآن</button>
+    <button onclick="showTab('tafsir', this)">📚 تفسير القرآن</button>
+    <button onclick="showTab('prophets', this)">✨ قصص الأنبياء</button>
+    <button onclick="showTab('hadith', this)">📜 الأحاديث</button>
+    <button onclick="showTab('duas', this)">🤲 الأدعية</button>
     <button onclick="showTab('azkar', this)">📿 الأذكار</button>
-    <button onclick="showTab('sunnah', this)">📜 السنة النبوية</button>
-    <button id="searchTabBtn" onclick="showTab('search', this)" style="display:none;">🔍 نتائج البحث</button>
+    <button onclick="showTab('qibla', this)">🧭 القبلة</button>
+    <button id="searchTabBtn" onclick="showTab('search', this)" style="display:none;">🔍 النتائج</button>
   </nav>
 </div>
 
 <div class="container">
-  <!-- قسم مواقيت الصلاة -->
+  <!-- مواقيت الصلاة -->
   <div id="prayer" class="section active">
     <div class="next-prayer-card">
       <div class="next-label">الصلاة القادمة</div>
@@ -216,9 +193,7 @@
       <div class="countdown" id="countdownTimer">00:00:00</div>
       <div class="location-tag" id="cityTitle">📍 القاهرة، مصر</div>
     </div>
-
     <div class="prayer-grid" id="prayerGrid"></div>
-
     <div class="azan-card">
       <div class="azan-header">
         <span>تفعيل الأذان التلقائي عند دخول وقت الصلاة</span>
@@ -228,9 +203,9 @@
         </label>
       </div>
       <select id="muezzinSelect" onchange="changeMuezzin(this.value)">
-        <option value="https://islamcan.com">أذان مكة المكرمة</option>
-        <option value="https://islamcan.com">أذان المدينة المنورة</option>
-        <option value="https://islamcan.com">أذان المسجد الأقصى</option>
+        <option value="azan1.mp3">أذان مكة المكرمة</option>
+        <option value="azan2.mp3">أذان المدينة المنورة</option>
+        <option value="azan3.mp3">أذان المسجد الأقصى</option>
       </select>
       <div class="azan-actions">
         <button class="btn-dark" onclick="stopAzan()">⏹ إيقاف</button>
@@ -239,7 +214,7 @@
     </div>
   </div>
 
-  <!-- قسم القرآن الكريم -->
+  <!-- القرآن الكريم -->
   <div id="quran" class="section">
     <select id="surahSelect" onchange="loadSurah(this.value)">
       <option value="">اختر السورة للقراءة...</option>
@@ -247,24 +222,80 @@
     <div class="card quran-text" id="quranContent">اختر سورة من القائمة أعلاه لعرض آياتها كاملة.</div>
   </div>
 
-  <!-- قسم الأذكار -->
+  <!-- تفسير القرآن -->
+  <div id="tafsir" class="section">
+    <select id="tafsirSelect" onchange="loadTafsir(this.value)">
+      <option value="">اختر السورة لعرض التفسير الميسر...</option>
+    </select>
+    <div class="card" id="tafsirContent">اختر سورة من القائمة أعلاه لقراءة آياتها مع التفسير الميسر لكل آية.</div>
+  </div>
+
+  <!-- قصص الأنبياء -->
+  <div id="prophets" class="section"></div>
+
+  <!-- الأحاديث -->
+  <div id="hadith" class="section"></div>
+
+  <!-- الأدعية -->
+  <div id="duas" class="section"></div>
+
+  <!-- الأذكار -->
   <div id="azkar" class="section"></div>
 
-  <!-- قسم السنة النبوية -->
-  <div id="sunnah" class="section"></div>
+  <!-- اتجاه القبلة -->
+  <div id="qibla" class="section">
+    <div class="card compass-wrap">
+      <h3 style="color:var(--gold); margin-top:0;">🧭 اتجاه القبلة المشرفة</h3>
+      <p style="color:var(--muted);">زاوية القبلة من الشمال: <strong style="color:var(--green);" id="qiblaAngle">136°</strong></p>
+      <div class="compass-circle">
+        <span class="compass-n">N (شمال)</span>
+        <div class="compass-arrow" id="qiblaArrow" style="transform: rotate(136deg);"></div>
+      </div>
+      <button class="btn-gold" onclick="enableCompass()">📱 تفعيل بوصلة الهاتف الحية</button>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:12px;">يشير رمز الكعبة إلى اتجاه القبلة بدقة حسب موقعك الجغرافي.</p>
+    </div>
+  </div>
 
-  <!-- قسم نتائج البحث -->
+  <!-- نتائج البحث -->
   <div id="search" class="section">
-    <h3 id="searchHeader">نتائج البحث</h3>
+    <h3 id="searchHeader" style="color:var(--gold);">نتائج البحث</h3>
     <div id="searchResults"></div>
   </div>
 </div>
-
 <audio id="azanAudio" preload="none"></audio>
 
 <script>
-const azanBase = "https://islamcan.com";
-  document.getElementById('azanAudio').src = azanBase + 'azan1.mp3';
+  const azanBase = "https://" + "https://islamcan.com";
+  document.getElementById("azanAudio").src = azanBase + "azan1.mp3";
+
+  const prophetsData = [
+    { name: "قصة آدم عليه السلام", text: "أبو البشر وأول الأنبياء؛ خلقه الله بيده ونفخ فيه من روحه وأسجد له الملائكة، وأسكنه الجنة ثم أهبطه إلى الأرض لعمارتها وعبادة الله وحده، وتاب عليه بعد أن استغفر ربه بقوله: ﴿رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ﴾." },
+    { name: "قصة نوح عليه السلام", text: "أول الرسل إلى أهل الأرض؛ لبث في قومه ألف سنة إلا خمسين عامًا يدعوهم إلى توحيد الله، فلما أصروا على الكفر أمره الله بصنع الفلك، فنجّاه الله ومن آمن معه من الطوفان العظيم." },
+    { name: "قصة إبراهيم عليه السلام", text: "خليل الرحمن وأبو الأنبياء؛ حطّم الأصنام وأقام الحجة على قومه، فألقوه في النار فجعلها الله بردًا وسلامًا عليه، وابتلاه الله بذبح ابنه إسماعيل فاستسلما لأمر الله، ثم رفعا قواعد البيت الحرام." },
+    { name: "قصة يوسف عليه السلام", text: "الصديق بن يعقوب عليهما السلام؛ ألقاه إخوته في البئر حسدًا، فبيع في مصر وابتُلي بالسجن ظلمًا، فصبر وعفّ، ثم مكّنه الله في الأرض وجعله على خزائن مصر، فعفا عن إخوته وجمع الله شمل أسرته." },
+    { name: "قصة موسى عليه السلام", text: "كليم الله ورسوله إلى بني إسرائيل وفرعون؛ نجّاه الله رضيعًا في اليم، وأيّده بالمعجزات كالعصا واليد البيضاء، وفلق له البحر فنجّى بني إسرائيل وأغرق فرعون وجنوده." },
+    { name: "قصة عيسى عليه السلام", text: "كلمة الله وروحه ألقاها إلى مريم العذراء؛ وُلد بلا أب وتكلم في المهد، وأيّده الله بإبراء الأكمه والأبرص وإحياء الموتى بإذن الله، وبشّر برسول يأتي من بعده اسمه أحمد ﷺ، ورفعه الله إليه." },
+    { name: "قصة محمد ﷺ خاتم الأنبياء", text: "سيد ولد آدم وخاتم الأنبياء والمرسلين؛ أرسله الله رحمة للعالمين بالقرآن الكريم، فصبر على أذى قريش وهاجر إلى المدينة وأتمّ الله به الدين وفتح مكة، وترك أمته على المحجة البيضاء." }
+  ];
+
+  const hadithData = [
+    { source: "متفق عليه", text: "قال رسول الله ﷺ: «إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى»." },
+    { source: "صحيح مسلم", text: "قال رسول الله ﷺ: «مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا، سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ»." },
+    { source: "متفق عليه", text: "قال رسول الله ﷺ: «لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبَّ لِنَفْسِهِ»." },
+    { source: "صحيح مسلم", text: "قال رسول الله ﷺ: «عَجَبًا لِأَمْرِ الْمُؤْمِنِ، إِنَّ أَمْرَهُ كُلَّهُ خَيْرٌ، إِنْ أَصَابَتْهُ سَرَّاءُ شَكَرَ فَكَانَ خَيْرًا لَهُ، وَإِنْ أَصَابَتْهُ ضَرَّاءُ صَبَرَ فَكَانَ خَيْرًا لَهُ»." },
+    { source: "صحيح البخاري", text: "قال رسول الله ﷺ: «خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»." },
+    { source: "صحيح مسلم", text: "قال رسول الله ﷺ: «الدُّنْيَا سِجْنُ الْمُؤْمِنِ وَجَنَّةُ الْكَافِرِ»." },
+    { source: "سنن الترمذي", text: "قال رسول الله ﷺ: «اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ، وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ»." }
+  ];
+
+  const duasData = [
+    { title: "دعاء تفريج الهم والكرب", text: "اللَّهُمَّ إِنِّي عَبْدُكَ، ابْنُ عَبْدِكَ، ابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ سَمَّيْتَ بِهِ نَفْسَكَ أَنْ تَجْعَلَ الْقُرْآنَ رَبِيعَ قَلْبِي وَنُورَ صَدْرِي وَجَلَاءَ حُزْنِي وَذَهَابَ هَمِّي." },
+    { title: "دعاء الرزق وقضاء الدين", text: "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ." },
+    { title: "دعاء جوامع الخير", text: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ." },
+    { title: "دعاء الاستخارة", text: "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوبِ." },
+    { title: "دعاء الوالدين", text: "رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا، اللَّهُمَّ اغْفِرْ لِوَالِدَيَّ وَارْزُقْهُمَا الْعَافِيَةَ وَالْجَنَّةَ." },
+    { title: "دعاء العفو والعافية", text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي." }
+  ];
 
   const azkarData = [
     { title: "أذكار الصباح", text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَـهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ." },
@@ -274,42 +305,71 @@ const azanBase = "https://islamcan.com";
     { title: "التسبيح والتهليل", text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ." }
   ];
 
-  const sunnahData = [
-    { source: "متفق عليه", text: "قال رسول الله ﷺ: «إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى»." },
-    { source: "صحيح مسلم", text: "قال رسول الله ﷺ: «مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا، سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ»." },
-    { source: "متفق عليه", text: "قال رسول الله ﷺ: «لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ»." },
-    { source: "صحيح مسلم", text: "قال رسول الله ﷺ: «عَجَبًا لِأَمْرِ الْمُؤْمِنِ، إِنَّ أَمْرَهُ كُلَّهُ خَيْرٌ، إِنْ أَصَابَتْهُ سَرَّاءُ شَكَرَ فَكَانَ خَيْرًا لَهُ، وَإِنْ أَصَابَتْهُ ضَرَّاءُ صَبَرَ فَكَانَ خَيْرًا لَهُ»." },
-    { source: "صحيح البخاري", text: "قال رسول الله ﷺ: «خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»." }
-  ];
-
   let prayerList = [];
   let azanEnabled = false;
+  let qiblaBearing = 136;
 
   try {
-    document.getElementById('hijriDate').textContent = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', {
-      day: 'numeric', month: 'long', year: 'numeric'
+    document.getElementById("hijriDate").textContent = new Intl.DateTimeFormat("ar-SA-u-ca-islamic", {
+      day: "numeric", month: "long", year: "numeric"
     }).format(new Date());
-  } catch (e) { document.getElementById('hijriDate').textContent = "التقويم الهجري"; }
+  } catch (e) { document.getElementById("hijriDate").textContent = "التقويم الهجري"; }
 
   function toggleTheme() {
-    document.body.classList.toggle('light-mode');
-    document.getElementById('themeBtn').textContent = document.body.classList.contains('light-mode') ? '🌙' : '☀️';
+    document.body.classList.toggle("light-mode");
+    document.getElementById("themeBtn").textContent = document.body.classList.contains("light-mode") ? "🌙" : "☀️";
   }
 
   function showTab(tabId, btn) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-    document.getElementById(tabId).classList.add('active');
-    if (btn) btn.classList.add('active');
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    if (btn) btn.classList.add("active");
   }
 
-  function renderStaticLists() {
-    document.getElementById('azkar').innerHTML = azkarData.map(z => `<div class="card"><span class="badge">${z.title}</span><div>${z.text}</div></div>`).join('');
-    document.getElementById('sunnah').innerHTML = sunnahData.map(s => `<div class="card"><span class="badge">${s.source}</span><div>${s.text}</div></div>`).join('');
+  function renderAllLists() {
+    document.getElementById("prophets").innerHTML = prophetsData.map(p => `<div class="card"><span class="badge">✨ ${p.name}</span><div>${p.text}</div></div>`).join("");
+    document.getElementById("hadith").innerHTML = hadithData.map(h => `<div class="card"><span class="badge">📜 ${h.source}</span><div>${h.text}</div></div>`).join("");
+    document.getElementById("duas").innerHTML = duasData.map(d => `<div class="card"><span class="badge">🤲 ${d.title}</span><div>${d.text}</div></div>`).join("");
+    document.getElementById("azkar").innerHTML = azkarData.map(z => `<div class="card"><span class="badge">📿 ${z.title}</span><div>${z.text}</div></div>`).join("");
+  }
+
+  function updateQibla(lat, lon) {
+    const rad = Math.PI / 180;
+    const kaabaLat = 21.4225 * rad;
+    const kaabaLon = 39.8262 * rad;
+    const userLat = lat * rad;
+    const dLon = kaabaLon - (lon * rad);
+    const y = Math.sin(dLon) * Math.cos(kaabaLat);
+    const x = Math.cos(userLat) * Math.sin(kaabaLat) - Math.sin(userLat) * Math.cos(kaabaLat) * Math.cos(dLon);
+    qiblaBearing = Math.round(((Math.atan2(y, x) / rad) + 360) % 360);
+    document.getElementById("qiblaAngle").textContent = qiblaBearing + "°";
+    document.getElementById("qiblaArrow").style.transform = "rotate(" + qiblaBearing + "deg)";
+  }
+
+  function enableCompass() {
+    if (window.DeviceOrientationEvent) {
+      if (typeof DeviceOrientationEvent.requestPermission === "function") {
+        DeviceOrientationEvent.requestPermission().then(res => {
+          if (res === "granted") startCompassListener();
+        });
+      } else { startCompassListener(); }
+    } else { alert("متصفحك لا يدعم حساس البوصلة؛ اتبع الزاوية الموضحة من الشمال (" + qiblaBearing + "°)."); }
+  }
+
+  function startCompassListener() {
+    window.addEventListener("deviceorientation", e => {
+      const heading = e.webkitCompassHeading || (360 - e.alpha);
+      if (heading !== null && !isNaN(heading)) {
+        const diff = (qiblaBearing - heading + 360) % 360;
+        document.getElementById("qiblaArrow").style.transform = "rotate(" + diff + "deg)";
+      }
+    });
   }
 
   function calculatePrayers(lat = 30.0444, lon = 31.2357, cityLabel = null) {
-    if (cityLabel) document.getElementById('cityTitle').textContent = cityLabel;
+    if (cityLabel) document.getElementById("cityTitle").textContent = cityLabel;
+    updateQibla(lat, lon);
     const now = new Date();
     const start = new Date(now.getFullYear(), 0, 0);
     const dayOfYear = Math.floor((now - start) / 86400000);
@@ -330,12 +390,9 @@ const azanBase = "https://islamcan.com";
       const totalMins = Math.round(((h + 24) % 24) * 60);
       const hrs24 = Math.floor(totalMins / 60) % 24;
       const mins = totalMins % 60;
-      const period = hrs24 >= 12 ? 'م' : 'ص';
+      const period = hrs24 >= 12 ? "م" : "ص";
       const hrs12 = hrs24 % 12 === 0 ? 12 : hrs24 % 12;
-      return {
-        name, hrs24, mins, isPrayer,
-        display: `${hrs12}:${String(mins).padStart(2, '0')} ${period}`
-      };
+      return { name, hrs24, mins, isPrayer, display: hrs12 + ":" + String(mins).padStart(2, "0") + " " + period };
     };
 
     prayerList = [
@@ -355,94 +412,112 @@ const azanBase = "https://islamcan.com";
     let nextP = null;
     let targetTime = null;
 
-    for (const p of prayerList) {
+    for (let i = 0; i < prayerList.length; i++) {
+      const p = prayerList[i];
       if (!p.isPrayer) continue;
       const pDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), p.hrs24, p.mins, 0);
-      if (pDate > now) {
-        nextP = p;
-        targetTime = pDate;
-        break;
-      }
+      if (pDate > now) { nextP = p; targetTime = pDate; break; }
     }
-
     if (!nextP) {
       nextP = prayerList[0];
       targetTime = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, nextP.hrs24, nextP.mins, 0);
     }
 
-    document.getElementById('nextPrayerName').textContent = nextP.name;
+    document.getElementById("nextPrayerName").textContent = nextP.name;
     const diff = Math.max(0, Math.floor((targetTime - now) / 1000));
-    const h = String(Math.floor(diff / 3600)).padStart(2, '0');
-    const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
-    const s = String(diff % 60).padStart(2, '0');
-    document.getElementById('countdownTimer').textContent = `${h}:${m}:${s}`;
+    const h = String(Math.floor(diff / 3600)).padStart(2, "0");
+    const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
+    const s = String(diff % 60).padStart(2, "0");
+    document.getElementById("countdownTimer").textContent = h + ":" + m + ":" + s;
 
     if (azanEnabled && diff === 0) playAzan();
 
-    document.getElementById('prayerGrid').innerHTML = prayerList.map(p => `
-      <div class="prayer-box ${p.name === nextP.name ? "upcoming" : ""}">
+    document.getElementById("prayerGrid").innerHTML = prayerList.map(p =>
+      `<div class="prayer-box ${p.name === nextP.name ? "upcoming" : ""}">
         <div class="p-name">${p.name}</div>
         <div class="p-time">${p.display}</div>
-      </div>
-    `).join('');
+      </div>`
+    ).join("");
   }
 
   setInterval(updateCountdown, 1000);
 
-  function toggleAzan() { azanEnabled = document.getElementById('azanToggle').checked; }
-  function changeMuezzin(val) {
-    const file = val.endsWith('.mp3') ? val : 'azan1.mp3';
-    document.getElementById('azanAudio').src = azanBase + file;
-  }
-  function playAzan() { const a = document.getElementById('azanAudio'); a.currentTime = 0; a.play(); }
-  function stopAzan() { const a = document.getElementById('azanAudio'); a.pause(); a.currentTime = 0; }
+  function toggleAzan() { azanEnabled = document.getElementById("azanToggle").checked; }
+  function changeMuezzin(file) { document.getElementById("azanAudio").src = azanBase + file; }
+  function playAzan() { const a = document.getElementById("azanAudio"); a.currentTime = 0; a.play(); }
+  function stopAzan() { const a = document.getElementById("azanAudio"); a.pause(); a.currentTime = 0; }
 
   async function fetchSurahs() {
     try {
-      const res = await fetch('https://' + 'api.alquran.cloud/v1/surah');
+      const res = await fetch("https://" + "api.alquran.cloud/v1/surah");
       const data = await res.json();
-      const select = document.getElementById('surahSelect');
+      const s1 = document.getElementById("surahSelect");
+      const s2 = document.getElementById("tafsirSelect");
       data.data.forEach(s => {
-        const opt = document.createElement('option');
-        opt.value = s.number;
-        opt.textContent = `${s.number}. ${s.name} (${s.numberOfAyahs} آية)`;
-        select.appendChild(opt);
+        const label = `${s.number}. ${s.name} (${s.numberOfAyahs} آية)`;
+        const o1 = document.createElement("option"); o1.value = s.number; o1.textContent = label; s1.appendChild(o1);
+        const o2 = document.createElement("option"); o2.value = s.number; o2.textContent = label; s2.appendChild(o2);
       });
     } catch (e) {}
   }
 
   async function loadSurah(num) {
     if (!num) return;
-    const box = document.getElementById('quranContent');
+    const box = document.getElementById("quranContent");
     box.textContent = "جاري تحميل الآيات...";
     try {
-      const res = await fetch('https://' + `cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/${num}.json`);
+      const res = await fetch("https://" + `cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/${num}.json`);
       const data = await res.json();
-      box.innerHTML = data.verses.map(v => `${v.text} ﴿${v.id}﴾`).join(' ');
+      box.innerHTML = data.verses.map(v => `${v.text} ﴿${v.id}﴾`).join(" ");
     } catch (e) { box.textContent = "حدث خطأ أثناء تحميل السورة."; }
   }
 
+  async function loadTafsir(num) {
+    if (!num) return;
+    const box = document.getElementById("tafsirContent");
+    box.textContent = "جاري تحميل التفسير الميسر...";
+    try {
+      const [quranRes, tafsirRes] = await Promise.all([
+        fetch("https://" + `cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/${num}.json`),
+        fetch("https://" + `api.alquran.cloud/v1/surah/${num}/ar.muyassar`)
+      ]);
+      const quranData = await quranRes.json();
+      const tafsirData = await tafsirRes.json();
+      box.innerHTML = quranData.verses.map((v, i) =>
+        `<div class="tafsir-item">
+          <div class="tafsir-ayah">${v.text} ﴿${v.id}﴾</div>
+          <div class="tafsir-meaning"><strong>التفسير الميسر:</strong> ${tafsirData.data.ayahs[i].text}</div>
+        </div>`
+      ).join("");
+    } catch (e) { box.textContent = "تعذر تحميل التفسير حاليًا، تأكد من الاتصال بالإنترنت."; }
+  }
+
   async function performSearch() {
-    const query = document.getElementById('searchInput').value.trim();
+    const query = document.getElementById("searchInput").value.trim();
     if (!query) return;
-    const searchTabBtn = document.getElementById('searchTabBtn');
-    searchTabBtn.style.display = 'inline-block';
-    showTab('search', searchTabBtn);
-    const resultsDiv = document.getElementById('searchResults');
-    document.getElementById('searchHeader').textContent = `نتائج البحث عن: "${query}"`;
-    resultsDiv.innerHTML = "جاري البحث...";
+    const searchTabBtn = document.getElementById("searchTabBtn");
+    searchTabBtn.style.display = "inline-block";
+    showTab("search", searchTabBtn);
+    const resultsDiv = document.getElementById("searchResults");
+    document.getElementById("searchHeader").textContent = `نتائج البحث عن: "${query}"`;
+    resultsDiv.innerHTML = "جاري البحث في جميع الأقسام...";
     let html = "";
 
-    azkarData.filter(z => z.text.includes(query) || z.title.includes(query)).forEach(z => {
+    prophetsData.filter(p => p.name.includes(query) || p.text.includes(query)).forEach(p => {
+      html += `<div class="card"><span class="badge">✨ قصص الأنبياء - ${p.name}</span><div>${p.text}</div></div>`;
+    });
+    hadithData.filter(h => h.text.includes(query)).forEach(h => {
+      html += `<div class="card"><span class="badge">📜 الأحاديث - ${h.source}</span><div>${h.text}</div></div>`;
+    });
+    duasData.filter(d => d.title.includes(query) || d.text.includes(query)).forEach(d => {
+      html += `<div class="card"><span class="badge">🤲 الأدعية - ${d.title}</span><div>${d.text}</div></div>`;
+    });
+    azkarData.filter(z => z.title.includes(query) || z.text.includes(query)).forEach(z => {
       html += `<div class="card"><span class="badge">📿 الأذكار - ${z.title}</span><div>${z.text}</div></div>`;
     });
 
-    sunnahData.filter(s => s.text.includes(query)).forEach(s => {
-      html += `<div class="card"><span class="badge">📜 السنة النبوية - ${s.source}</span><div>${s.text}</div></div>`;
-    });
-
     try {
-      const res = await fetch('https://' + 'cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/quran.json');
+      const res = await fetch("https://" + "cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/quran.json");
       const surahs = await res.json();
       surahs.forEach(s => {
         s.verses.forEach(v => {
@@ -456,7 +531,7 @@ const azanBase = "https://islamcan.com";
     resultsDiv.innerHTML = html || `<div class="card">لم يتم العثور على نتائج مطابقة لكلمة "${query}".</div>`;
   }
 
-  renderStaticLists();
+  renderAllLists();
   fetchSurahs();
   calculatePrayers();
   if (navigator.geolocation) {
