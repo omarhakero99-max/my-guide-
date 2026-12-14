@@ -16,7 +16,19 @@
       --border: #e8e2d5;
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      padding-bottom: 40px;
+      background-color: #f5f2eb;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(197, 160, 89, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(27, 67, 50, 0.08) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(27, 67, 50, 0.025) 0, rgba(27, 67, 50, 0.025) 1px, transparent 1px, transparent 22px),
+        repeating-linear-gradient(-45deg, rgba(197, 160, 89, 0.03) 0, rgba(197, 160, 89, 0.03) 1px, transparent 1px, transparent 22px);
+      background-attachment: fixed;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
     
     header {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
