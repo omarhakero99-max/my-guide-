@@ -131,9 +131,9 @@
     const box = document.getElementById('quranContent');
     box.textContent = "جاري تحميل الآيات...";
     try {
-      const res = await fetch(`https://' + 'api.alquran.cloud/v1/surah/${num}`);
+      const res = await fetch('https://' + `cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/${num}.json`);
       const data = await res.json();
-      box.innerHTML = data.data.ayahs.map(a => `${a.text} ﴿${a.numberInSurah}﴾`).join(' ');
+      box.innerHTML = data.verses.map(v => `${v.text} ﴿${v.id}﴾`).join(' ');
     } catch (e) { box.textContent = "حدث خطأ أثناء تحميل السورة."; }
   }
 
@@ -220,16 +220,17 @@
         html += `<div class="card"><span class="badge">📜 السنة النبوية - ${s.source}</span><div>${s.text}</div></div>`;
       });
 
-      try {
-        const res = await fetch(`https:// + api.alquran.cloud/v1/search/${encodeURIComponent(query)}/all/ar`);
-        const data = await res.json();
-        if (data.code === 200 && data.data.matches) {
-          data.data.matches.slice(0, 20).forEach(m => {
-            html += `<div class="card"><span class="badge">📖 القرآن الكريم - ${m.surah.name} (آية ${m.numberInSurah})</span><div>${m.text}</div></div>`;
-          });
-        }
-      } catch (e) {}
-
+     try {
+      const res = await fetch('https://' + 'cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/quran.json');
+      const surahs = await res.json();
+      surahs.forEach(s => {
+        s.verses.forEach(v => {
+          if (v.text.includes(query)) {
+            html += `<div class="card"><span class="badge">📖 القرآن الكريم - ${s.name} (آية ${v.id})</span><div>${v.text}</div></div>`;
+          }
+        });
+      });
+    } catch (e) {}
       resultsDiv.innerHTML = html || `<div class="card">لم يتم العثور على نتائج مطابقة لكلمة "${query}". جرب البحث بدون تشكيل.</div>`;
     }
 
