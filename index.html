@@ -234,8 +234,19 @@
   <div id="prophets" class="section"></div>
 
   <!-- الأحاديث -->
-  <div id="hadith" class="section"></div>
-
+  <div id="hadith" class="section">
+    <select id="hadithBookSelect" onchange="loadHadithBook(this.value)">
+      <option value="local">📜 مختارات من الصحيحين والسنن</option>
+      <option value="ara-bukhari">📘 صحيح البخاري (كامل)</option>
+      <option value="ara-muslim">📗 صحيح مسلم (كامل)</option>
+      <option value="ara-abudawud">📙 سنن أبي داود</option>
+      <option value="ara-tirmidhi">📕 جامع الترمذي</option>
+      <option value="ara-nasai">📓 سنن النسائي</option>
+      <option value="ara-ibnmajah">📔 سنن ابن ماجه</option>
+    </select>
+    <div id="hadithList"></div>
+    <button id="loadMoreHadithBtn" class="btn-gold" onclick="showMoreHadiths()" style="width:100%; display:none; margin-top:10px;">⬇️ عرض المزيد من الأحاديث</button>
+  </div>
   <!-- الأدعية -->
   <div id="duas" class="section"></div>
 
@@ -366,7 +377,7 @@ const prophetsData = [
 
   function renderAllLists() {
     document.getElementById("prophets").innerHTML = prophetsData.map(p => `<div class="card"><span class="badge">✨ ${p.name}</span><div>${p.text}</div></div>`).join("");
-    document.getElementById("hadith").innerHTML = hadithData.map(h => `<div class="card"><span class="badge">📜 ${h.source}</span><div>${h.text}</div></div>`).join("");
+    document.getElementById("hadithList").innerHTML = hadithData.map(h => `<div class="card"><span class="badge">📜 ${h.source}</span><div>${h.text}</div></div>`).join("");
     document.getElementById("duas").innerHTML = duasData.map(d => `<div class="card"><span class="badge">🤲 ${d.title}</span><div>${d.text}</div></div>`).join("");
     document.getElementById("azkar").innerHTML = azkarData.map(z => `<div class="card"><span class="badge">📿 ${z.title}</span><div>${z.text}</div></div>`).join("");
   }
@@ -567,7 +578,42 @@ const prophetsData = [
 
     resultsDiv.innerHTML = html || `<div class="card">لم يتم العثور على نتائج مطابقة لكلمة "${query}".</div>`;
   }
+let currentBookHadiths = [];
+  let hadithOffset = 0;
 
+  async function loadHadithBook(bookId) {
+    const listDiv = document.getElementById("hadithList");
+    const moreBtn = document.getElementById("loadMoreHadithBtn");
+    if (bookId === "local") {
+      moreBtn.style.display = "none";
+      listDiv.innerHTML = hadithData.map(h => `<div class="card"><span class="badge">📜 ${h.source}</span><div>${h.text}</div></div>`).join("");
+      return;
+    }
+    listDiv.innerHTML = `<div class="card">جاري تحميل الكتاب...</div>`;
+    moreBtn.style.display = "none";
+    try {
+      const res = await fetch("https://" + `cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/${bookId}.min.json`);
+      const data = await res.json();
+      currentBookHadiths = data.hadiths.filter(h => h.text && h.text.trim().length > 5);
+      hadithOffset = 0;
+      listDiv.innerHTML = "";
+      showMoreHadiths();
+    } catch (e) {
+      listDiv.innerHTML = `<div class="card">تعذر تحميل الكتاب حاليًا، تأكد من الاتصال بالإنترنت.</div>`;
+    }
+  }
+
+  function showMoreHadiths() {
+    const listDiv = document.getElementById("hadithList");
+    const moreBtn = document.getElementById("loadMoreHadithBtn");
+    const bookName = document.getElementById("hadithBookSelect").selectedOptions[0].text;
+    const batch = currentBookHadiths.slice(hadithOffset, hadithOffset + 30);
+    listDiv.innerHTML += batch.map(h =>
+      `<div class="card"><span class="badge">${bookName} - حديث رقم ${h.hadithnumber}</span><div>${h.text}</div></div>`
+    ).join("");
+    hadithOffset += 30;
+    moreBtn.style.display = hadithOffset < currentBookHadiths.length ? "block" : "none";
+  }
   renderAllLists();
   fetchSurahs();
   calculatePrayers();
