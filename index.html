@@ -98,7 +98,13 @@
       font-family: 'Traditional Arabic', 'Amiri', 'Segoe UI', serif;
       font-size: 1.55rem; text-align: justify; line-height: 2.4;
       background: #fffdf8; border: 1px solid #e5dcc5; padding: 28px; color: #18221d;
-    }
+    }function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    document.getElementById('themeBtn').textContent = isDark ? '☀️ وضع نهاري' : '🌙 وضع ليلي';
+    localStorage.setItem('darkMode', isDark);
+  }
+  if (localStorage.getItem('darkMode') === 'true') toggleDarkMode();
   </style>
 <body>
 
