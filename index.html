@@ -137,22 +137,48 @@
     } catch (e) { box.textContent = "حدث خطأ أثناء تحميل السورة."; }
   }
 
-  async function fetchPrayerTimes(lat = 30.0444, lon = 31.2357, title = null) {
-    try {
-      const res = await fetch('https://' + 'api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=5);
-      const data = await res.json();
-      todayTimings = data.data.timings;
-      if (title) document.getElementById('cityTitle').textContent = title;
-      const prayers = [
-        { name: "الفجر", time: todayTimings.Fajr },
-        { name: "الشروق", time: todayTimings.Sunrise },
-        { name: "الظهر", time: todayTimings.Dhuhr },
-        { name: "العصر", time: todayTimings.Asr },
-        { name: "المغرب", time: todayTimings.Maghrib },
-        { name: "العشاء", time: todayTimings.Isha }
-      ];
-      document.getElementById('prayerTimes').innerHTML = prayers.map(p => `<div class="prayer-item"><strong>${p.name}</strong><span>${p.time}</span></div>`).join('');
-    } catch (e) { document.getElementById('prayerTimes').textContent = "تعذر تحميل المواقيت."; }
+  function fetchPrayerTimes(lat = 30.0444, lon = 31.2357, title = null) {
+    if (title) document.getElementById('cityTitle').textContent = title;
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    const dayOfYear = Math.floor((now - start) / 86400000);
+    const rad = Math.PI / 180;
+    const decl = 23.44 * Math.sin(rad * (360 / 365) * (dayOfYear - 81));
+    const eqTime = 9.87 * Math.sin(2 * rad * (360 / 365) * (dayOfYear - 81)) - 7.53 * Math.cos(rad * (360 / 365) * (dayOfYear - 81)) - 1.5 * Math.sin(rad * (360 / 365) * (dayOfYear - 81));
+    const tz = -now.getTimezoneOffset() / 60;
+    const solarNoon = 12 + tz - (lon / 15) - (eqTime / 60);
+
+    function timeForAngle(angle, isMorning) {
+      const cosH = (Math.sin(rad * angle) - Math.sin(rad * lat) * Math.sin(rad * decl)) / (Math.cos(rad * lat) * Math.cos(rad * decl));
+      const H = Math.acos(Math.max(-1, Math.min(1, cosH))) / rad / 15;
+      return solarNoon + (isMorning ? -H : H);
+    }
+
+    const asrAngle = Math.atan(1 / (1 + Math.tan(rad * Math.abs(lat - decl)))) / rad;
+    const fmt = (h) => {
+      const hrs = Math.floor((h + 24) % 24);
+      const mins = Math.round(((h + 24) % 1) * 60);
+      return `${String(hrs).padStart(2, '0')}:${String(mins === 60 ? 0 : mins).padStart(2, '0')}`;
+    };
+
+    todayTimings = {
+      Fajr: fmt(timeForAngle(-19.5, true)),
+      Sunrise: fmt(timeForAngle(-0.833, true)),
+      Dhuhr: fmt(solarNoon + 0.03),
+      Asr: fmt(timeForAngle(asrAngle, false)),
+      Maghrib: fmt(timeForAngle(-0.833, false)),
+      Isha: fmt(timeForAngle(-17.5, false))
+    };
+
+    const prayers = [
+      { name: "الفجر", time: todayTimings.Fajr },
+      { name: "الشروق", time: todayTimings.Sunrise },
+      { name: "الظهر", time: todayTimings.Dhuhr },
+      { name: "العصر", time: todayTimings.Asr },
+      { name: "المغرب", time: todayTimings.Maghrib },
+      { name: "العشاء", time: todayTimings.Isha }
+    ];
+    document.getElementById('prayerTimes').innerHTML = prayers.map(p => `<div class="prayer-item"><strong>${p.name}</strong><span>${p.time}</span></div>`).join('');
   }
 
   function toggleAzan() {
