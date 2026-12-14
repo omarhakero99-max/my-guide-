@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رفيق المسلم - قرآن، أذكار، سنة ومواقيت الصلاة</title>
+  <style>
+    :root { --primary: #0f766e; --bg: #f1f5f9; --card: #ffffff; --text: #1e293b; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 30px; }
+    header { background: var(--primary); color: white; padding: 20px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    header h1 { margin: 0 0 15px; font-size: 1.5rem; }
+    .search-box { max-width: 600px; margin: 0 auto; display: flex; gap: 8px; }
+    .search-box input { flex: 1; padding: 12px; border: none; border-radius: 8px; font-size: 1rem; outline: none; }
+    .search-box button { padding: 12px 20px; background: #f59e0b; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    nav { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; background: #fff; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+    nav button { background: #e2e8f0; border: none; padding: 10px 18px; border-radius: 20px; cursor: pointer; font-weight: bold; color: var(--text); }
+    nav button.active { background: var(--primary); color: white; }
+    .container { max-width: 800px; margin: 20px auto; padding: 0 15px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card { background: var(--card); padding: 18px; border-radius: 12px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); line-height: 1.8; }
+    .badge { display: inline-block; background: #ccfbf1; color: var(--primary); padding: 3px 10px; border-radius: 12px; font-size: 0.85rem; font-weight: bold; margin-bottom: 8px; }
+    .prayer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; text-align: center; }
+    .prayer-item { background: #f8fafc; padding: 15px; border-radius: 10px; border: 1px solid #e2e8f0; }
+    .prayer-item strong { display: block; color: var(--primary); font-size: 1.1rem; margin-bottom: 5px; }
+    .azan-bar { display: flex; justify-content: space-between; align-items: center; background: #fef3c7; padding: 12px 16px; border-radius: 10px; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
+    select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 15px; font-size: 1rem; }
+    .quran-text { font-size: 1.35rem; text-align: justify; line-height: 2.2; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🕌 تطبيق رفيق المسلم</h1>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="ابحث بكلمة في القرآن أو الأذكار أو السنة (مثال: الصبر، الحمد، الله)...">
+    <button onclick="performSearch()">بحث</button>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('prayer', this)">🕌 مواقيت الصلاة والأذان</button>
+  <button onclick="showTab('quran', this)">📖 القرآن الكريم</button>
+  <button onclick="showTab('azkar', this)">📿 الأذكار</button>
+  <button onclick="showTab('sunnah', this)">📜 السنة النبوية</button>
+  <button id="searchTabBtn" onclick="showTab('search', this)" style="display:none;">🔍 نتائج البحث</button>
+</nav>
+
+<div class="container">
+  <div id="prayer" class="section active">
+    <div class="azan-bar">
+      <span>🔔 تنبيه الأذان الصوتي التلقائي</span>
+      <div>
+        <button onclick="toggleAzan()" id="azanBtn" style="padding:8px 14px; border:none; border-radius:6px; background:#0f766e; color:white; cursor:pointer;">تفعيل الأذان</button>
+        <button onclick="testAzan()" style="padding:8px 14px; border:none; border-radius:6px; background:#d97706; color:white; cursor:pointer;">تجربة الصوت</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 id="cityTitle" style="margin-top:0;">مواقيت الصلاة اليوم (مصر)</h3>
+      <div class="prayer-grid" id="prayerTimes">جاري تحميل المواقيت...</div>
+    </div>
+  </div>
+
+  <div id="quran" class="section">
+    <select id="surahSelect" onchange="loadSurah(this.value)">
+      <option value="">اختر السورة للقراءة...</option>
+    </select>
+    <div class="card quran-text" id="quranContent">اختر سورة من القائمة أعلاه لعرض آياتها كاملة.</div>
+  </div>
+
+  <div id="azkar" class="section"></div>
+  <div id="sunnah" class="section"></div>
+
+  <div id="search" class="section">
+    <h3 id="searchHeader">نتائج البحث</h3>
+    <div id="searchResults"></div>
+  </div>
+</div>
+
+<audio id="azanAudio" src="https://islamcan.com" preload="none"></audio>
+
+<script>
+  const azkarData = [
+    { title: "أذكار الصباح", text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَـهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ." },
+    { title: "أذكار المساء", text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَـهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ." },
+    { title: "سيد الاستغفار", text: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ." },
+    { title: "أذكار النوم", text: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا." },
+    { title: "التسبيح والتهليل", text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ." }
+  ];
+
+  const sunnahData = [
+    { source: "متفق عليه", text: "قال رسول الله ﷺ: «إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى»." },
+    { source: "صحيح مسلم", text: "قال رسول الله ﷺ: «مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا، سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ»." },
+    { source: "متفق عليه", text: "قال رسول الله ﷺ: «لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ»." },
+    { source: "صحيح مسلم", text: "قال رسول الله ﷺ: «عَجَبًا لِأَمْرِ الْمُؤْمِنِ، إِنَّ أَمْرَهُ كُلَّهُ خَيْرٌ، إِنْ أَصَابَتْهُ سَرَّاءُ شَكَرَ فَكَانَ خَيْرًا لَهُ، وَإِنْ أَصَابَتْهُ ضَرَّاءُ صَبَرَ فَكَانَ خَيْرًا لَهُ»." },
+    { source: "صحيح البخاري", text: "قال رسول الله ﷺ: «خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»." }
+  ];
+
+  let todayTimings = {};
+  let azanEnabled = false;
+
+  function showTab(tabId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  function renderStaticLists() {
+    document.getElementById('azkar').innerHTML = azkarData.map(z => `<div class="card"><span class="badge">${z.title}</span><div>${z.text}</div></div>`).join('');
+    document.getElementById('sunnah').innerHTML = sunnahData.map(s => `<div class="card"><span class="badge">${s.source}</span><div>${s.text}</div></div>`).join('');
+  }
+
+  async function fetchSurahs() {
+    try {
+      const res = await fetch('https://alquran.cloud');
+      const data = await res.json();
+      const select = document.getElementById('surahSelect');
+      data.data.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.number;
+        opt.textContent = `${s.number}. ${s.name} (${s.numberOfAyahs} آية)`;
+        select.appendChild(opt);
+      });
+    } catch (e) { document.getElementById('quranContent').textContent = "تعذر تحميل السور."; }
+  }
+
+  async function loadSurah(num) {
+    if (!num) return;
+    const box = document.getElementById('quranContent');
+    box.textContent = "جاري تحميل الآيات...";
+    try {
+      const res = await fetch(`https://alquran.cloud{num}`);
+      const data = await res.json();
+      box.innerHTML = data.data.ayahs.map(a => `${a.text} ﴿${a.numberInSurah}﴾`).join(' ');
+    } catch (e) { box.textContent = "حدث خطأ أثناء تحميل السورة."; }
+  }
+
+  async function fetchPrayerTimes(lat = 30.0444, lon = 31.2357, title = null) {
+    try {
+      const res = await fetch(`https://aladhan.com{lat}&longitude=${lon}&method=5`);
+      const data = await res.json();
+      todayTimings = data.data.timings;
+      if (title) document.getElementById('cityTitle').textContent = title;
+      const prayers = [
+        { name: "الفجر", time: todayTimings.Fajr },
+        { name: "الشروق", time: todayTimings.Sunrise },
+        { name: "الظهر", time: todayTimings.Dhuhr },
+        { name: "العصر", time: todayTimings.Asr },
+        { name: "المغرب", time: todayTimings.Maghrib },
+        { name: "العشاء", time: todayTimings.Isha }
+      ];
+      document.getElementById('prayerTimes').innerHTML = prayers.map(p => `<div class="prayer-item"><strong>${p.name}</strong><span>${p.time}</span></div>`).join('');
+    } catch (e) { document.getElementById('prayerTimes').textContent = "تعذر تحميل المواقيت."; }
+  }
+
+  function toggleAzan() {
+    azanEnabled = !azanEnabled;
+    const btn = document.getElementById('azanBtn');
+    btn.textContent = azanEnabled ? "الأذان مفعّل ✓" : "تفعيل الأذان";
+    btn.style.background = azanEnabled ? "#15803d" : "#0f766e";
+  }
+
+  function testAzan() {
+    const audio = document.getElementById('azanAudio');
+    if (audio.paused) audio.play(); else { audio.pause(); audio.currentTime = 0; }
+  }
+
+  setInterval(() => {
+    if (!azanEnabled || !todayTimings.Fajr) return;
+    const now = new Date();
+    const current = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    if ([todayTimings.Fajr, todayTimings.Dhuhr, todayTimings.Asr, todayTimings.Maghrib, todayTimings.Isha].includes(current) && now.getSeconds() < 30) {
+      document.getElementById('azanAudio').play();
+    }
+  }, 30000);
+  async function performSearch() {
+      const query = document.getElementById('searchInput').value.trim();
+      if (!query) return;
+      const searchTabBtn = document.getElementById('searchTabBtn');
+      searchTabBtn.style.display = 'inline-block';
+      showTab('search', searchTabBtn);
+      const resultsDiv = document.getElementById('searchResults');
+      document.getElementById('searchHeader').textContent = `نتائج البحث عن: "${query}"`;
+      resultsDiv.innerHTML = "جاري البحث...";
+      let html = "";
+
+      azkarData.filter(z => z.text.includes(query) || z.title.includes(query)).forEach(z => {
+        html += `<div class="card"><span class="badge">📿 الأذكار - ${z.title}</span><div>${z.text}</div></div>`;
+      });
+
+      sunnahData.filter(s => s.text.includes(query)).forEach(s => {
+        html += `<div class="card"><span class="badge">📜 السنة النبوية - ${s.source}</span><div>${s.text}</div></div>`;
+      });
+
+      try {
+        const res = await fetch(`https:// + api.alquran.cloud/v1/search/${encodeURIComponent(query)}/all/ar`);
+        const data = await res.json();
+        if (data.code === 200 && data.data.matches) {
+          data.data.matches.slice(0, 20).forEach(m => {
+            html += `<div class="card"><span class="badge">📖 القرآن الكريم - ${m.surah.name} (آية ${m.numberInSurah})</span><div>${m.text}</div></div>`;
+          });
+        }
+      } catch (e) {}
+
+      resultsDiv.innerHTML = html || `<div class="card">لم يتم العثور على نتائج مطابقة لكلمة "${query}". جرب البحث بدون تشكيل.</div>`;
+    }
+
+    renderStaticLists();
+    fetchSurahs();
+    fetchPrayerTimes();
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(pos => fetchPrayerTimes(pos.coords.latitude, pos.coords.longitude, "مواقيت الصلاة حسب موقعك الحالي"));
+    }
+  </script>
+</body>
+</html>
